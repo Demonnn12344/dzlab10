@@ -1,113 +1,88 @@
-#define _CRT_SECURE_NO_WARNINGS
+﻿#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <locale.h>
 
-double area_triangle(double base, int h) {
-    return base * h / 2.0;
+double area_triangle(double a, double h)
+{
+    return a / 2.0 * h;
 }
 
-void describe_triangle(void) {
-    printf("Равнобедренный треугольник — это треугольник, у которого две стороны равны.\n");
+void definition_triangle(void)
+{
+    puts("Равнобедренный треугольник — треугольник с двумя равными сторонами.");
 }
 
-void draw_triangle(int h, char symbol) {
-    int i;
-    long long j;
+void draw_triangle(int h, char ch)
+{
+    int k = h - 1;
+    long long w = 1;
 
-    for (i = 0; i < h; i++) {
-        for (j = 0; j < h - i - 1; j++) {
-            printf(" ");
+    while (k >= 0)
+    {
+        for (int i = 0; i < k; i++)
+        {
+            putchar(' ');
         }
 
-        for (j = 0; j <= 2LL * i; j++) {
-            if (i == h - 1 || j == 0 || j == 2LL * i) {
-                printf("%c", symbol);
-            } else {
-                printf(" ");
+        for (long long j = 0; j < w; j++)
+        {
+            putchar(ch);
+        }
+
+        putchar('\n');
+        k--;
+        w += 2;
+    }
+}
+
+int main(void)
+{
+    setlocale(LC_ALL, "");
+
+    int n, r;
+    char ch;
+    double a = 0.0, h = 0.0;
+
+    puts("1. Рассчитать площадь");
+    puts("2. Вывести определение фигуры");
+    puts("3. Нарисовать фигуру");
+    printf("Выберите пункт меню: ");
+
+    if (scanf("%d", &n) != 1 || n < 1 || n > 3)
+    {
+        puts("Ошибка: выберите число от 1 до 3.");
+        return 1;
+    }
+
+    if (n == 1)
+    {
+        printf("Введите основание и высоту треугольника: ");
+        if (scanf("%lf %lf", &a, &h) != 2 || !(a > 0 && h > 0))
+        {
+            puts("Ошибка: основание и высота должны быть положительными числами.");
+            return 1;
+        }
+    }
+
+    switch (n)
+    {
+        case 1:
+            printf("Площадь = %g\n", area_triangle(a, h));
+            break;
+
+        case 2:
+            definition_triangle();
+            break;
+
+        case 3:
+            printf("Введите высоту рисунка в строках и символ: ");
+            if (scanf("%d %c", &r, &ch) != 2 || r < 1)
+            {
+                puts("Ошибка: введите положительную целую высоту и символ.");
+                return 1;
             }
-        }
-
-        printf("\n");
-    }
-}
-
-int get_height(void) {
-    int h;
-
-    printf("Введите высоту h: ");
-    if (scanf("%d", &h) != 1 || h < 1) {
-        return 0;
-    }
-
-    return h;
-}
-
-double compare_triangles(double base1, int h1, double base2, int h2) {
-    return area_triangle(base1, h1) - area_triangle(base2, h2);
-}
-
-int main() {
-    int choice;
-    int h;
-    int h2;
-    double base;
-    double base2;
-    double difference;
-    char symbol;
-
-    setlocale(LC_CTYPE, "");
-
-    printf("1. Рассчитать площадь\n");
-    printf("2. Вывести определение\n");
-    printf("3. Нарисовать треугольник\n");
-    printf("4. Вывести высоту\n");
-    printf("5. Сравнить площади двух треугольников\n");
-    printf("Выберите операцию: ");
-
-    if (scanf("%d", &choice) != 1 || choice < 1 || choice > 5) {
-        printf("Неверный номер операции.\n");
-        return 1;
-    }
-
-    if (choice == 2) {
-        describe_triangle();
-        return 0;
-    }
-
-    h = get_height();
-    if (h == 0) {
-        printf("Высота должна быть положительным целым числом.\n");
-        return 1;
-    }
-
-    base = 2.0 * h - 1;
-
-    switch (choice) {
-    case 1:
-        printf("Площадь треугольника = %.2f\n", area_triangle(base, h));
-        break;
-    case 3:
-        printf("Введите символ: ");
-        if (scanf(" %c", &symbol) != 1) {
-            return 1;
-        }
-        draw_triangle(h, symbol);
-        break;
-    case 4:
-        printf("Высота треугольника = %d\n", h);
-        break;
-    case 5:
-        printf("Для второго треугольника.\n");
-        h2 = get_height();
-        if (h2 == 0) {
-            printf("Высота должна быть положительным целым числом.\n");
-            return 1;
-        }
-
-        base2 = 2.0 * h2 - 1;
-        difference = compare_triangles(base, h, base2, h2);
-        printf("Разность площадей первого и второго треугольников = %.2f\n", difference);
-        break;
+            draw_triangle(r, ch);
+            break;
     }
 
     return 0;
